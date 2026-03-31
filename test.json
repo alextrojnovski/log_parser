@@ -1,0 +1,2 @@
+{"timestamp":"2024-01-01T10:00:00Z","level":"INFO","message":"API request","method":"GET","path":"/users"}
+{"timestamp":"2024-01-01T10:00:01Z","level":"ERROR","message":"API failed","error":"timeout","code":500}

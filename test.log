@@ -1,0 +1,6 @@
+2024-01-01 10:00:00 [INFO] Application started
+2024-01-01 10:05:23 [ERROR] Database connection failed
+2024-01-01 10:05:24 [WARN] Retrying connection
+2024-01-01 10:05:25 [INFO] Database connected successfully
+{"timestamp":"2024-01-01T10:00:00Z","level":"INFO","message":"API request","method":"GET","path":"/users"}
+{"timestamp":"2024-01-01T10:00:01Z","level":"ERROR","message":"API failed","error":"timeout","code":500}
