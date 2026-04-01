@@ -8,29 +8,20 @@ import (
 )
 
 func main() {
-
-	if len(os.Args) < 2 {
-		log.Fatal("Usage: log parser <logfile")
-	}
-
-	file, err := os.Open(os.Args[1])
+	file, err := os.Open("test.log")
 	if err != nil {
 		log.Fatal(err)
 	}
-
 	defer file.Close()
-	p := parser.NewParser("json")
-	entries, err := p.Parse(file)
+
+	p := parser.NewParser("auto")
+
+	err = p.ParseStream(file, func(entry parser.LogEntry) error {
+		fmt.Printf("[%s] %s: %s\n", entry.Timestamp, entry.Level, entry.Message)
+		return nil
+	})
+
 	if err != nil {
 		log.Fatal(err)
 	}
-
-	for _, entry := range entries {
-		fmt.Printf("[%s] %s: %s:\n",
-			entry.Timestamp,
-			entry.Level,
-			entry.Message)
-
-	}
-
 }

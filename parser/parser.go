@@ -15,17 +15,19 @@ func NewParser(format string) *Parser {
 	return &Parser{format: format}
 }
 
-func (p *Parser) Parse(r io.Reader) ([]LogEntry, error) {
-	var entries []LogEntry
+func (p *Parser) ParseStream(r io.Reader, handler func(LogEntry) error) error {
 	scanner := bufio.NewScanner(r)
+	buf := make([]byte, 0, 64*1024)
+	scanner.Buffer(buf, 1024*1024)
 
 	for scanner.Scan() {
-		line := scanner.Text()
-		entry := p.parseLine(line)
-		entries = append(entries, entry)
-
+		entry := p.parseLine(scanner.Text())
+		if err := handler(entry); err != nil {
+			return err
+		}
 	}
-	return entries, scanner.Err()
+
+	return scanner.Err()
 }
 
 func (p *Parser) parseLine(line string) LogEntry {
