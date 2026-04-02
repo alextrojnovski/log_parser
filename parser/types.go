@@ -8,3 +8,8 @@ type LogEntry struct {
 	Raw       string
 	Fields    map[string]interface{}
 }
+
+type LogFormat interface {
+	Parse(line string) (*LogEntry, error)
+	Name() string
+}

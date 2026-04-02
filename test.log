@@ -1,6 +1,48 @@
-2024-01-01 10:00:00 [INFO] Application started
-2024-01-01 10:05:23 [ERROR] Database connection failed
-2024-01-01 10:05:24 [WARN] Retrying connection
-2024-01-01 10:05:25 [INFO] Database connected successfully
-{"timestamp":"2024-01-01T10:00:00Z","level":"INFO","message":"API request","method":"GET","path":"/users"}
-{"timestamp":"2024-01-01T10:00:01Z","level":"ERROR","message":"API failed","error":"timeout","code":500}
+2024-01-01 10:00:00 [INFO] Application started successfully
+2024-01-01 10:00:01 [DEBUG] Loading configuration from /etc/app/config.yaml
+2024-01-01 10:00:02 [INFO] Configuration loaded: 15 settings found
+2024-01-01 10:00:03 [DEBUG] Connecting to database postgres://localhost:5432/app
+2024-01-01 10:00:04 [INFO] Database connection established
+2024-01-01 10:00:05 [WARN] Using default timeout value: 30s
+2024-01-01 10:00:06 [INFO] Starting HTTP server on :8080
+2024-01-01 10:00:07 [INFO] Server is ready to accept connections
+2024-01-01 10:00:10 [INFO] GET /api/users 200 45ms
+2024-01-01 10:00:12 [INFO] GET /api/products 200 23ms
+2024-01-01 10:00:15 [ERROR] Failed to process request: connection timeout
+2024-01-01 10:00:16 [WARN] Retrying request (attempt 1/3)
+2024-01-01 10:00:17 [INFO] Retry successful
+2024-01-01 10:00:20 [INFO] POST /api/orders 201 156ms
+2024-01-01 10:00:25 [ERROR] Database query failed: syntax error at or near "SELECT"
+2024-01-01 10:00:26 [ERROR] Stack trace: goroutine 123 [running]:
+2024-01-01 10:00:27 [DEBUG] Cache hit for key: user:123:profile
+2024-01-01 10:00:30 [INFO] GET /api/users/123 200 12ms
+2024-01-01 10:00:35 [WARN] High memory usage detected: 1.2GB / 2GB
+2024-01-01 10:00:40 [INFO] Starting garbage collection
+2024-01-01 10:00:41 [INFO] GC completed: freed 256MB
+2024-01-01 10:00:45 [ERROR] Authentication failed for user admin: invalid password
+2024-01-01 10:00:46 [WARN] Multiple failed login attempts from IP 192.168.1.100
+2024-01-01 10:00:50 [INFO] GET /api/metrics 200 8ms
+2024-01-01 10:00:55 [ERROR] File not found: /var/data/export_2024.csv
+2024-01-01 10:00:56 [INFO] Creating new file: /var/data/export_2024.csv
+2024-01-01 10:01:00 [INFO] Scheduled job: daily_backup started
+2024-01-01 10:01:05 [INFO] Backup completed: 156MB written
+2024-01-01 10:01:10 [ERROR] Email service unavailable: SMTP server refused connection
+2024-01-01 10:01:11 [WARN] Falling back to local mail delivery
+2024-01-01 10:01:15 [INFO] Notification sent via fallback channel
+2024-01-01 10:01:20 [DEBUG] User session expired: token=abc123def456
+2024-01-01 10:01:25 [INFO] User logged out: user_id=123
+2024-01-01 10:01:30 [INFO] New user registered: user@example.com
+2024-01-01 10:01:35 [INFO] Sending welcome email to user@example.com
+2024-01-01 10:01:36 [INFO] Email queued for delivery
+2024-01-01 10:01:40 [WARN] Slow query detected: SELECT * FROM orders WHERE date > '2024-01-01' (2.3s)
+2024-01-01 10:01:45 [ERROR] Disk space low: 5% remaining (4.2GB free)
+2024-01-01 10:01:46 [WARN] Cleaning up old log files
+2024-01-01 10:01:47 [INFO] Removed 15 old log files (256MB freed)
+2024-01-01 10:01:50 [INFO] Disk usage now: 8% free
+2024-01-01 10:01:55 [ERROR] API rate limit exceeded for client key=abc123
+2024-01-01 10:01:56 [INFO] Rate limit reset in 57 seconds
+2024-01-01 10:02:00 [INFO] Shutdown signal received
+2024-01-01 10:02:01 [INFO] Gracefully shutting down...
+2024-01-01 10:02:02 [INFO] Closing database connections
+2024-01-01 10:02:03 [INFO] Flushing logs to disk
+2024-01-01 10:02:05 [INFO] Application stopped

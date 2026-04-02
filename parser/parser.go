@@ -2,51 +2,69 @@ package parser
 
 import (
 	"bufio"
-	"encoding/json"
+	"go_pet/formats"
+	"go_pet/models" // ← добавить
 	"io"
-	"regexp"
 )
 
 type Parser struct {
-	format string
+	formats []models.LogFormat // ← models.LogFormat
 }
 
-func NewParser(format string) *Parser {
-	return &Parser{format: format}
+func NewParser() *Parser {
+	return &Parser{
+		formats: []models.LogFormat{ // ← models.LogFormat
+			&formats.StandardFormat{},
+			&formats.BracketFormat{},
+			&formats.JSONFormat{},
+			&formats.ApacheFormat{},
+		},
+	}
 }
 
-func (p *Parser) Parse(r io.Reader) ([]LogEntry, error) {
-	var entries []LogEntry
+func (p *Parser) AddFormat(format models.LogFormat) { // ← models.LogFormat
+	p.formats = append(p.formats, format)
+}
+
+func (p *Parser) ParseStream(r io.Reader, handler func(models.LogEntry) error) error { // ← models.LogEntry
 	scanner := bufio.NewScanner(r)
+	buf := make([]byte, 0, 64*1024)
+	scanner.Buffer(buf, 1024*1024)
 
 	for scanner.Scan() {
 		line := scanner.Text()
-		entry := p.parseLine(line)
-		entries = append(entries, entry)
 
-	}
-	return entries, scanner.Err()
-}
+		var entry *models.LogEntry // ← models.LogEntry
+		for _, format := range p.formats {
+			var err error
+			entry, err = format.Parse(line)
+			if err != nil {
+				return err
+			}
+			if entry != nil {
+				break
+			}
+		}
 
-func (p *Parser) parseLine(line string) LogEntry {
-	entry := LogEntry{Raw: line}
+		if entry == nil {
+			entry = &models.LogEntry{ // ← models.LogEntry
+				Raw: line,
+			}
+		}
 
-	if p.format == "json" {
-		if err := json.Unmarshal([]byte(line), &entry.Fields); err == nil {
-			entry.Timestamp, _ = entry.Fields["timestamp"].(string)
-			entry.Level, _ = entry.Fields["level"].(string)
-			entry.Message, _ = entry.Fields["message"].(string)
-			return entry
+		if err := handler(*entry); err != nil {
+			return err
 		}
 	}
 
-	re := regexp.MustCompile(`^(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2})\s+\[(\w+)\]\s+(.*)$`)
-	if matches := re.FindStringSubmatch(line); matches != nil {
-		entry.Timestamp = matches[1]
-		entry.Level = matches[2]
-		entry.Message = matches[3]
+	return scanner.Err()
+}
 
-	}
-	return entry
-
+func (p *Parser) ParseStreamWithFilter(r io.Reader, filter Filter, handler func(models.LogEntry) error) error {
+	return p.ParseStream(r, func(entry models.LogEntry) error {
+		if filter.Matches(entry) {
+			return handler(entry)
+		}
+		return nil
+	})
 }
