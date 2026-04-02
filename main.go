@@ -2,51 +2,56 @@ package main
 
 import (
 	"flag"
+	"log"
+	"os"
+
 	"go_pet/models"
 	"go_pet/output"
 	"go_pet/parser"
-	"log"
-	"os"
+	"go_pet/storage"
 )
 
 func main() {
-	// Параметры командной строки
+	// Командные флаги
 	filePath := flag.String("file", "", "Path to log file")
-	format := flag.String("format", "console", "Output format: console, json, csv, html")
-	outputFile := flag.String("output", "output", "Output file name (without extension)")
-	parallel := flag.Int("parallel", 1, "Number of parallel workers")
-	level := flag.String("level", "", "Filter by level (ERROR,WARN,INFO,DEBUG)")
-	keyword := flag.String("keyword", "", "Filter by keyword")
+	outputFormat := flag.String("format", "console", "Output format: console, json, csv, html")
+	outputFile := flag.String("output", "output", "Output file (without extension)")
+
+	// PostgreSQL flags
+	pgHost := flag.String("pg-host", "localhost", "PostgreSQL host")
+	pgPort := flag.String("pg-port", "5432", "PostgreSQL port")
+	pgUser := flag.String("pg-user", "postgres", "PostgreSQL user")
+	pgPass := flag.String("pg-pass", "", "PostgreSQL password")
+	pgDB := flag.String("pg-db", "logsdb", "PostgreSQL database name")
+
 	flag.Parse()
 
 	if *filePath == "" {
-		log.Fatal("Usage: go run main.go -file <logfile> [-format console|json|csv|html] [-output name] [-parallel N]")
+		log.Fatal("Usage: go run main.go -file <logfile> [-pg-host localhost -pg-user postgres -pg-pass password]")
 	}
 
 	// Открываем файл
-	file, err := os.Open(*filePath)
+	f, err := os.Open(*filePath)
 	if err != nil {
 		log.Fatal(err)
 	}
-	defer file.Close()
+	defer f.Close()
 
-	// Создаем парсер
-	p := parser.NewParser()
-
-	// Настраиваем фильтр
-	filter := parser.Filter{}
-	if *level != "" {
-		// Можно передать несколько уровней через запятую
-		filter.Levels = []string{*level}
+	// Подключаемся к PostgreSQL (если указан пароль)
+	var pgStorage *storage.PostgresStorage
+	if *pgPass != "" {
+		pgStorage, err = storage.NewPostgresStorage(*pgHost, *pgPort, *pgUser, *pgPass, *pgDB)
+		if err != nil {
+			log.Printf("Warning: Failed to connect to PostgreSQL: %v", err)
+		} else {
+			defer pgStorage.Close()
+			log.Println("Connected to PostgreSQL")
+		}
 	}
-	if *keyword != "" {
-		filter.Keyword = *keyword
-	}
 
-	// Создаем вывод
+	// Выбираем формат вывода
 	var out output.Output
-
-	switch *format {
+	switch *outputFormat {
 	case "json":
 		out, err = output.NewJSONOutput(*outputFile + ".json")
 	case "csv":
@@ -62,18 +67,43 @@ func main() {
 	}
 	defer out.Close()
 
-	// Парсим с параллельной обработкой
-	workerPool := parser.NewWorkerPool(*parallel, p)
+	// Создаем парсер
+	p := parser.NewParser()
 
-	log.Printf("Starting parsing with %d workers, output format: %s\n", *parallel, *format)
+	count := 0
+	err = p.ParseStream(f, func(entry models.LogEntry) error {
+		// Выводим в файл/консоль
+		if err := out.Write(entry); err != nil {
+			return err
+		}
 
-	err = workerPool.ParseStreamParallel(file, filter, func(entry models.LogEntry) error {
-		return out.Write(entry)
+		// Сохраняем в PostgreSQL
+		if pgStorage != nil {
+			logEntry := storage.LogEntry{
+				Timestamp: entry.Timestamp,
+				Level:     entry.Level,
+				Message:   entry.Message,
+				Source:    entry.Source,
+				Raw:       entry.Raw,
+			}
+			if err := pgStorage.SaveLog(logEntry); err != nil {
+				log.Printf("Warning: failed to save to PostgreSQL: %v", err)
+			}
+		}
+
+		count++
+		return nil
 	})
 
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	log.Println("Parsing completed successfully")
+	// Сохраняем информацию о файле
+	if pgStorage != nil {
+		fileInfo, _ := f.Stat()
+		pgStorage.SaveFileInfo(*filePath, fileInfo.Size(), count)
+	}
+
+	log.Printf("Processed %d lines", count)
 }
