@@ -1,0 +1,48 @@
+{"Timestamp":"2024-01-01 10:00:00","Level":"INFO","Message":"Application started successfully","Source":"","Raw":"2024-01-01 10:00:00 [INFO] Application started successfully","Fields":null}
+{"Timestamp":"2024-01-01 10:00:01","Level":"DEBUG","Message":"Loading configuration from /etc/app/config.yaml","Source":"","Raw":"2024-01-01 10:00:01 [DEBUG] Loading configuration from /etc/app/config.yaml","Fields":null}
+{"Timestamp":"2024-01-01 10:00:02","Level":"INFO","Message":"Configuration loaded: 15 settings found","Source":"","Raw":"2024-01-01 10:00:02 [INFO] Configuration loaded: 15 settings found","Fields":null}
+{"Timestamp":"2024-01-01 10:00:03","Level":"DEBUG","Message":"Connecting to database postgres://localhost:5432/app","Source":"","Raw":"2024-01-01 10:00:03 [DEBUG] Connecting to database postgres://localhost:5432/app","Fields":null}
+{"Timestamp":"2024-01-01 10:00:04","Level":"INFO","Message":"Database connection established","Source":"","Raw":"2024-01-01 10:00:04 [INFO] Database connection established","Fields":null}
+{"Timestamp":"2024-01-01 10:00:05","Level":"WARN","Message":"Using default timeout value: 30s","Source":"","Raw":"2024-01-01 10:00:05 [WARN] Using default timeout value: 30s","Fields":null}
+{"Timestamp":"2024-01-01 10:00:06","Level":"INFO","Message":"Starting HTTP server on :8080","Source":"","Raw":"2024-01-01 10:00:06 [INFO] Starting HTTP server on :8080","Fields":null}
+{"Timestamp":"2024-01-01 10:00:07","Level":"INFO","Message":"Server is ready to accept connections","Source":"","Raw":"2024-01-01 10:00:07 [INFO] Server is ready to accept connections","Fields":null}
+{"Timestamp":"2024-01-01 10:00:10","Level":"INFO","Message":"GET /api/users 200 45ms","Source":"","Raw":"2024-01-01 10:00:10 [INFO] GET /api/users 200 45ms","Fields":null}
+{"Timestamp":"2024-01-01 10:00:12","Level":"INFO","Message":"GET /api/products 200 23ms","Source":"","Raw":"2024-01-01 10:00:12 [INFO] GET /api/products 200 23ms","Fields":null}
+{"Timestamp":"2024-01-01 10:00:15","Level":"ERROR","Message":"Failed to process request: connection timeout","Source":"","Raw":"2024-01-01 10:00:15 [ERROR] Failed to process request: connection timeout","Fields":null}
+{"Timestamp":"2024-01-01 10:00:16","Level":"WARN","Message":"Retrying request (attempt 1/3)","Source":"","Raw":"2024-01-01 10:00:16 [WARN] Retrying request (attempt 1/3)","Fields":null}
+{"Timestamp":"2024-01-01 10:00:17","Level":"INFO","Message":"Retry successful","Source":"","Raw":"2024-01-01 10:00:17 [INFO] Retry successful","Fields":null}
+{"Timestamp":"2024-01-01 10:00:20","Level":"INFO","Message":"POST /api/orders 201 156ms","Source":"","Raw":"2024-01-01 10:00:20 [INFO] POST /api/orders 201 156ms","Fields":null}
+{"Timestamp":"2024-01-01 10:00:25","Level":"ERROR","Message":"Database query failed: syntax error at or near \"SELECT\"","Source":"","Raw":"2024-01-01 10:00:25 [ERROR] Database query failed: syntax error at or near \"SELECT\"","Fields":null}
+{"Timestamp":"2024-01-01 10:00:26","Level":"ERROR","Message":"Stack trace: goroutine 123 [running]:","Source":"","Raw":"2024-01-01 10:00:26 [ERROR] Stack trace: goroutine 123 [running]:","Fields":null}
+{"Timestamp":"2024-01-01 10:00:27","Level":"DEBUG","Message":"Cache hit for key: user:123:profile","Source":"","Raw":"2024-01-01 10:00:27 [DEBUG] Cache hit for key: user:123:profile","Fields":null}
+{"Timestamp":"2024-01-01 10:00:30","Level":"INFO","Message":"GET /api/users/123 200 12ms","Source":"","Raw":"2024-01-01 10:00:30 [INFO] GET /api/users/123 200 12ms","Fields":null}
+{"Timestamp":"2024-01-01 10:00:35","Level":"WARN","Message":"High memory usage detected: 1.2GB / 2GB","Source":"","Raw":"2024-01-01 10:00:35 [WARN] High memory usage detected: 1.2GB / 2GB","Fields":null}
+{"Timestamp":"2024-01-01 10:00:40","Level":"INFO","Message":"Starting garbage collection","Source":"","Raw":"2024-01-01 10:00:40 [INFO] Starting garbage collection","Fields":null}
+{"Timestamp":"2024-01-01 10:00:41","Level":"INFO","Message":"GC completed: freed 256MB","Source":"","Raw":"2024-01-01 10:00:41 [INFO] GC completed: freed 256MB","Fields":null}
+{"Timestamp":"2024-01-01 10:00:45","Level":"ERROR","Message":"Authentication failed for user admin: invalid password","Source":"","Raw":"2024-01-01 10:00:45 [ERROR] Authentication failed for user admin: invalid password","Fields":null}
+{"Timestamp":"2024-01-01 10:00:46","Level":"WARN","Message":"Multiple failed login attempts from IP 192.168.1.100","Source":"","Raw":"2024-01-01 10:00:46 [WARN] Multiple failed login attempts from IP 192.168.1.100","Fields":null}
+{"Timestamp":"2024-01-01 10:00:50","Level":"INFO","Message":"GET /api/metrics 200 8ms","Source":"","Raw":"2024-01-01 10:00:50 [INFO] GET /api/metrics 200 8ms","Fields":null}
+{"Timestamp":"2024-01-01 10:00:55","Level":"ERROR","Message":"File not found: /var/data/export_2024.csv","Source":"","Raw":"2024-01-01 10:00:55 [ERROR] File not found: /var/data/export_2024.csv","Fields":null}
+{"Timestamp":"2024-01-01 10:00:56","Level":"INFO","Message":"Creating new file: /var/data/export_2024.csv","Source":"","Raw":"2024-01-01 10:00:56 [INFO] Creating new file: /var/data/export_2024.csv","Fields":null}
+{"Timestamp":"2024-01-01 10:01:00","Level":"INFO","Message":"Scheduled job: daily_backup started","Source":"","Raw":"2024-01-01 10:01:00 [INFO] Scheduled job: daily_backup started","Fields":null}
+{"Timestamp":"2024-01-01 10:01:05","Level":"INFO","Message":"Backup completed: 156MB written","Source":"","Raw":"2024-01-01 10:01:05 [INFO] Backup completed: 156MB written","Fields":null}
+{"Timestamp":"2024-01-01 10:01:10","Level":"ERROR","Message":"Email service unavailable: SMTP server refused connection","Source":"","Raw":"2024-01-01 10:01:10 [ERROR] Email service unavailable: SMTP server refused connection","Fields":null}
+{"Timestamp":"2024-01-01 10:01:11","Level":"WARN","Message":"Falling back to local mail delivery","Source":"","Raw":"2024-01-01 10:01:11 [WARN] Falling back to local mail delivery","Fields":null}
+{"Timestamp":"2024-01-01 10:01:15","Level":"INFO","Message":"Notification sent via fallback channel","Source":"","Raw":"2024-01-01 10:01:15 [INFO] Notification sent via fallback channel","Fields":null}
+{"Timestamp":"2024-01-01 10:01:20","Level":"DEBUG","Message":"User session expired: token=abc123def456","Source":"","Raw":"2024-01-01 10:01:20 [DEBUG] User session expired: token=abc123def456","Fields":null}
+{"Timestamp":"2024-01-01 10:01:25","Level":"INFO","Message":"User logged out: user_id=123","Source":"","Raw":"2024-01-01 10:01:25 [INFO] User logged out: user_id=123","Fields":null}
+{"Timestamp":"2024-01-01 10:01:30","Level":"INFO","Message":"New user registered: user@example.com","Source":"","Raw":"2024-01-01 10:01:30 [INFO] New user registered: user@example.com","Fields":null}
+{"Timestamp":"2024-01-01 10:01:35","Level":"INFO","Message":"Sending welcome email to user@example.com","Source":"","Raw":"2024-01-01 10:01:35 [INFO] Sending welcome email to user@example.com","Fields":null}
+{"Timestamp":"2024-01-01 10:01:36","Level":"INFO","Message":"Email queued for delivery","Source":"","Raw":"2024-01-01 10:01:36 [INFO] Email queued for delivery","Fields":null}
+{"Timestamp":"2024-01-01 10:01:40","Level":"WARN","Message":"Slow query detected: SELECT * FROM orders WHERE date \u003e '2024-01-01' (2.3s)","Source":"","Raw":"2024-01-01 10:01:40 [WARN] Slow query detected: SELECT * FROM orders WHERE date \u003e '2024-01-01' (2.3s)","Fields":null}
+{"Timestamp":"2024-01-01 10:01:45","Level":"ERROR","Message":"Disk space low: 5% remaining (4.2GB free)","Source":"","Raw":"2024-01-01 10:01:45 [ERROR] Disk space low: 5% remaining (4.2GB free)","Fields":null}
+{"Timestamp":"2024-01-01 10:01:46","Level":"WARN","Message":"Cleaning up old log files","Source":"","Raw":"2024-01-01 10:01:46 [WARN] Cleaning up old log files","Fields":null}
+{"Timestamp":"2024-01-01 10:01:47","Level":"INFO","Message":"Removed 15 old log files (256MB freed)","Source":"","Raw":"2024-01-01 10:01:47 [INFO] Removed 15 old log files (256MB freed)","Fields":null}
+{"Timestamp":"2024-01-01 10:01:50","Level":"INFO","Message":"Disk usage now: 8% free","Source":"","Raw":"2024-01-01 10:01:50 [INFO] Disk usage now: 8% free","Fields":null}
+{"Timestamp":"2024-01-01 10:01:55","Level":"ERROR","Message":"API rate limit exceeded for client key=abc123","Source":"","Raw":"2024-01-01 10:01:55 [ERROR] API rate limit exceeded for client key=abc123","Fields":null}
+{"Timestamp":"2024-01-01 10:01:56","Level":"INFO","Message":"Rate limit reset in 57 seconds","Source":"","Raw":"2024-01-01 10:01:56 [INFO] Rate limit reset in 57 seconds","Fields":null}
+{"Timestamp":"2024-01-01 10:02:00","Level":"INFO","Message":"Shutdown signal received","Source":"","Raw":"2024-01-01 10:02:00 [INFO] Shutdown signal received","Fields":null}
+{"Timestamp":"2024-01-01 10:02:01","Level":"INFO","Message":"Gracefully shutting down...","Source":"","Raw":"2024-01-01 10:02:01 [INFO] Gracefully shutting down...","Fields":null}
+{"Timestamp":"2024-01-01 10:02:02","Level":"INFO","Message":"Closing database connections","Source":"","Raw":"2024-01-01 10:02:02 [INFO] Closing database connections","Fields":null}
+{"Timestamp":"2024-01-01 10:02:03","Level":"INFO","Message":"Flushing logs to disk","Source":"","Raw":"2024-01-01 10:02:03 [INFO] Flushing logs to disk","Fields":null}
+{"Timestamp":"2024-01-01 10:02:05","Level":"INFO","Message":"Application stopped","Source":"","Raw":"2024-01-01 10:02:05 [INFO] Application stopped","Fields":null}

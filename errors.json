@@ -1,0 +1,1 @@
+{"Timestamp":"2024-01-01 10:00:25","Level":"ERROR","Message":"Database query failed: syntax error at or near \"SELECT\"","Source":"","Raw":"2024-01-01 10:00:25 [ERROR] Database query failed: syntax error at or near \"SELECT\"","Fields":null}
